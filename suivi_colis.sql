@@ -1,0 +1,22 @@
+
+CREATE DATABASE IF NOT EXISTS suivi_colis;
+USE suivi_colis;
+
+CREATE TABLE colis (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  numero_suivi VARCHAR(50) NOT NULL UNIQUE,
+  client VARCHAR(100) NOT NULL,
+  telephone VARCHAR(20) NOT NULL,
+  description VARCHAR(255),
+  statut VARCHAR(30) NOT NULL DEFAULT 'Créé',
+  date_creation DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE suivi_colis (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  colis_id INT NOT NULL,
+  etat VARCHAR(100),
+  commentaire TEXT,
+  date_suivi DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (colis_id) REFERENCES colis(id) ON DELETE CASCADE
+);
